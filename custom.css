@@ -1,0 +1,285 @@
+/* Top Bar Styles */
+.top-bar {
+    background-color: #151515; /* Match page dark theme */
+    color: #ffffff; /* White text */
+    padding: 0 0 10px 0; /* Remove top padding */
+    font-size: 14px;
+}
+
+.top-bar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-bar-contact a {
+    color: #ffffff; /* White links */
+    margin-right: 15px;
+    text-decoration: none;
+    transition: color 0.3s;
+    display: inline-flex; /* Align icon and text */
+    align-items: center;
+}
+
+.top-bar-contact a svg {
+    width: 14px;
+    height: 14px;
+    margin-right: 5px; /* Space between icon and text */
+    fill: currentColor; /* Inherit color from link */
+}
+
+.top-bar-contact a:hover {
+    color: var(--primary-color, #f0ad4e);
+}
+
+/* Social Icons - Matching Footer Style */
+.top-bar-social a {
+    color: #C5A059 !important; /* Gold icons */
+    width: 30px; /* Slightly smaller than footer (40px) to fit top bar */
+    height: 30px;
+    line-height: 30px; /* Center vertically */
+    text-align: center;
+    display: inline-flex; /* Use flex for better centering of SVGs */
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+    border-radius: 50%;
+    margin-left: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s;
+    text-decoration: none;
+}
+
+.top-bar-social a svg {
+    width: 14px; /* Adjust icon size */
+    height: 14px;
+}
+
+.top-bar-social a:hover {
+    background: var(--primary-color, #C5A059);
+    color: #fff !important;
+    transform: translateY(-3px);
+}
+
+/* Navbar Scroll Effects */
+.navbar {
+    transition: background-color 0.3s, padding 0.3s;
+    background-color: #151515; /* Match Top Bar background */
+}
+
+.navbar.scrolled {
+    background-color: #151515 !important; /* Match Top Bar background */
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.navbar.scrolled .navbar-brand,
+.navbar .navbar-brand {
+    color: #FFD700 !important; /* Gold/Yellow color always */
+}
+
+.navbar.scrolled .nav-link,
+.navbar .nav-link {
+    color: #FFD700 !important; /* Yellow links always */
+}
+
+.navbar.scrolled .nav-link:hover,
+.navbar.scrolled .nav-link.active,
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #FFD700 !important; /* Keep yellow on hover/active */
+}
+
+/* Important Text Styles */
+.brand-text {
+    font-size: 0.9rem;
+    color: #FFD700; /* Yellow text */
+    margin-left: 10px;
+    font-weight: normal;
+    vertical-align: middle;
+    display: inline-block;
+}
+
+.navbar.scrolled .brand-text {
+    color: #FFD700;
+}
+
+/* Footer Logo Styles */
+.footer-logo {
+    max-height: 200px; /* Increased size again */
+    width: auto;
+}
+
+/* ============================================================
+   Mobile Responsiveness Improvements
+   ============================================================ */
+
+@media (max-width: 992px) {
+    /* --- Top Bar --- */
+    .top-bar {
+        padding: 2px 0 !important; /* Minimal padding */
+    }
+
+    .top-bar .container {
+        flex-direction: row !important; /* Force row direction */
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 15px; /* Space between contact group and social group */
+        padding-bottom: 2px;
+    }
+
+    .top-bar-contact {
+        margin-bottom: 0; /* Remove bottom margin */
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .top-bar-contact a {
+        margin-right: 0;
+        justify-content: center;
+        font-size: 11px !important;
+    }
+    
+    .top-bar-contact a svg {
+        width: 10px;
+        height: 10px;
+    }
+
+    .top-bar-social {
+        margin-bottom: 0; /* Remove bottom margin */
+        display: flex;
+        align-items: center;
+    }
+    
+    .top-bar-social a {
+        width: 24px; /* Smaller social icons */
+        height: 24px;
+        line-height: 24px;
+        font-size: 10px;
+    }
+    
+    .top-bar-social a svg {
+        width: 10px;
+        height: 10px;
+    }
+
+    /* --- Header --- */
+    .header {
+        background-color: rgba(21, 21, 21, 0.95) !important;
+        padding: 5px 0 !important; /* Reduced padding */
+    }
+    
+    .logo-img {
+        height: 40px !important; /* Smaller logo */
+    }
+    
+    .navbar-toggler {
+        padding: 2px 5px; /* Smaller toggler */
+        font-size: 14px;
+        border-color: rgba(255, 255, 255, 0.1) !important;
+    }
+    
+    .navbar-toggler svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .navbar-collapse {
+        background: #151515;
+        padding: 15px;
+        border-radius: 0 0 15px 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        margin-top: 5px;
+    }
+
+    /* --- Hero Section --- */
+    /* --- Hero Section --- */
+    #banner {
+        height: 100dvh !important; /* Force full dynamic viewport height */
+        min-height: 100dvh !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        margin: 0 !important;
+    }
+    
+    .banner .video-container img {
+        object-position: center center !important;
+        object-fit: cover !important;
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .banner .content {
+        font-size: 18px !important;
+        line-height: 1.5 !important;
+        min-height: auto !important;
+        margin-bottom: 20px;
+    }
+    
+    /* Stack Buttons */
+    .banner .button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .banner .button .main-btn {
+        width: 80%;
+        margin: 0 !important;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px 20px; /* Smaller button padding */
+        font-size: 14px;
+    }
+
+    /* Scroll Down Arrow */
+    .scroll {
+        bottom: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-img {
+        height: 35px !important; /* Even smaller on very small screens */
+    }
+    
+    .banner .content {
+        font-size: 16px !important;
+    }
+}
+
+/* ============================================================
+   Hero Slider Styles
+   ============================================================ */
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+    z-index: 0;
+}
+
+.hero-slide.active {
+    opacity: 1;
+    z-index: 1;
+}
+
+/* Contact Section Styles */
+.contact-us, 
+.contact-us h3, 
+.contact-us p, 
+.contact-us label, 
+.contact-us .gsection_title,
+.contact-us .gfield_label {
+    color: #ffffff !important;
+}

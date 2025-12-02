@@ -1,0 +1,2004 @@
+<!doctype html>
+<html dir="rtl" lang="ar" data-theme="dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fathy Hosny | Interior Design</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" id="gform-theme-css" href="5.css" media="all" />
+<link rel="stylesheet" id="wp-block-library-rtl-css" href="4.css" media="all" />
+<link rel="stylesheet" id="wpml-blocks-css" href="3.css" media="all" />
+<link rel="stylesheet" id="custom-classes-css" href="2.css" media="all" />
+<link rel="stylesheet" id="app-0-css" href="1.css" media="all" />
+<link rel="stylesheet" href="custom.css">
+
+
+    <style>
+        /* ============================================================
+           نظام الألوان والمتغيرات (Light & Dark )
+           ============================================================ */
+        :root {
+            /* --- ألوان ثابتة (الذهبي المحسن) --- */
+            --primary-color: #C5A059;
+            --gold-gradient: linear-gradient(135deg, #E5C585 0%, #C5A059 50%, #9E7E38 100%);
+            --gold-shine: linear-gradient(45deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0) 60%);
+
+            /* --- متغيرات الوضع الليلي (Dark Mode - الأساسي) --- */
+            --dark-color: #F0F0F0;
+            /* العناوين تصبح فاتحة */
+            --text-gray: #B0B0B0;
+            /* النصوص رمادي فاتح مريح */
+            --bg-offwhite: #151515;
+            /* أسود عميق (مفتح قليلاً) */
+            --bg-soft-gray: #1A1A1A;
+            /* فحمي غامق (مفتح قليلاً) */
+            --bg-paper: #202020;
+            /* رمادي داكن للكروت (مفتح قليلاً) */
+            --footer-bg: #111111;
+            /* أسود عميق للفوتر (مفتح قليلاً) */
+            --border-color: #333333;
+            /* حدود غامقة */
+            --input-bg: #2A2A2A;
+            /* خلفية الحقول (مفتح قليلاً) */
+            --shadow-color: rgba(0, 0, 0, 0.4);
+            /* ظل أقوى للتباين */
+            --glass-bg: rgba(35, 35, 35, 0.85);
+            /* خلفية زجاجية داكنة (مفتح قليلاً) */
+        }
+
+        /* انتقال ناعم عند تغيير الثيم */
+        body,
+        section,
+        .header,
+        .footer-area,
+        .project-card,
+        .form-wrraper,
+        .ginput_container input,
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        p,
+        span,
+        a,
+        svg {
+            transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.5s ease,
+                box-shadow 0.5s ease,
+                fill 0.5s ease;
+        }
+
+        /* ============================================================
+           تحديث الخطوط (Typography Update)
+           ============================================================ */
+        body {
+            color: var(--text-gray);
+            background-color: var(--bg-offwhite);
+            /* الخط الأساسي للموقع - Cairo */
+            font-family: 'Cairo', 'Montserrat', sans-serif;
+            font-weight: 400;
+            line-height: 1.7;
+            /* تحسين القراءة */
+        }
+
+        /* تحسين العناوين لتكون أكثر فخامة */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .heading,
+        .post-title,
+        .footer-logo h2 {
+            color: var(--dark-color) !important;
+            font-family: 'Cairo', sans-serif !important;
+            font-weight: 700 !important;
+            /* عريض */
+            letter-spacing: -0.02em;
+            /* تقليل المسافة يعطي طابع عصري */
+        }
+
+        /* استخدام Montserrat للأرقام والنصوص الإنجليزية (مثل العدادات وأرقام الهاتف) */
+        .counter .number,
+        .contact-list span[style*="ltr"],
+        .footer-text span[dir="ltr"],
+        .main-btn,
+        .primary-btn {
+            /* دمج الخطوط لضمان ظهور الأرقام بشكل جميل */
+            font-family: 'Cairo', 'Montserrat', sans-serif;
+        }
+
+        /* تخفيف وزن النصوص الوصفية لزيادة الأناقة */
+        p {
+            font-weight: 400;
+        }
+
+        .description p {
+            font-weight: 300;
+            /* أنحف قليلاً للنصوص الكبيرة */
+            font-size: 1.1rem;
+        }
+
+        /* --- الأزرار --- */
+        .main-btn,
+        .primary-btn {
+            background: var(--gold-gradient) !important;
+            border: none !important;
+            color: #fff !important;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+            font-family: 'Cairo', sans-serif;
+            /* تأكيد الخط للأزرار */
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* تأثير اللمعان */
+        .main-btn::after,
+        .primary-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold-shine);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .main-btn:hover::after,
+        .primary-btn:hover::after {
+            left: 100%;
+        }
+
+        .main-btn:hover,
+        .primary-btn:hover {
+            background: linear-gradient(135deg, #9E7E38 0%, #E5C585 100%) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(197, 160, 89, 0.4);
+        }
+
+        .main-btn.white {
+            background: var(--bg-paper) !important;
+            color: var(--primary-color) !important;
+            box-shadow: 0 4px 15px var(--shadow-color);
+            border: 1px solid var(--border-color) !important;
+            text-shadow: none;
+        }
+
+        /* تعديل زر الأبيض في الداكن */
+        [data-theme="dark"] .main-btn.white {
+            color: #E5C585 !important;
+            border-color: #C5A059 !important;
+            background: transparent !important;
+        }
+
+        [data-theme="dark"] .main-btn.white:hover {
+            background: rgba(197, 160, 89, 0.1) !important;
+        }
+
+        /* --- الخلفيات --- */
+        .bg-primary {
+            background-color: #1A1A1A !important;
+        }
+
+        [data-theme="dark"] .bg-primary {
+            background-color: #000000 !important;
+            /* أسود أعمق في الدارك مود */
+        }
+
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+
+        .heading-under-line:after {
+            background: var(--gold-gradient) !important;
+            height: 3px;
+            border-radius: 2px;
+        }
+
+        /* ============================================================
+                   تعديلات الهيدر (Header)
+                   ============================================================ */
+        .header {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 15px 0;
+            background-color: transparent;
+            max-height: 100px;
+        }
+
+        .header.scrolled {
+            background-color: var(--glass-bg) !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            background-image: none !important;
+            opacity: 1 !important;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            padding: 10px 0;
+        }
+
+        [data-theme="dark"] .header.scrolled {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+        }
+
+        .header .nav-link {
+            color: #fff !important;
+            font-weight: 600;
+            /* زيادة السماكة قليلاً مع الخط الجديد */
+            font-family: 'Cairo', sans-serif;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .header .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .header .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .header.scrolled .nav-link {
+            color: var(--dark-color) !important;
+        }
+
+        .header.scrolled .nav-link:hover,
+        .header.scrolled .nav-item.active .nav-link {
+            color: var(--primary-color) !important;
+        }
+
+        .navbar-toggler svg path {
+            transition: fill 0.3s;
+        }
+
+        .header.scrolled .navbar-toggler svg path {
+            fill: var(--dark-color) !important;
+        }
+
+        /* ============================================================
+           تعديل اللوجو (التعامل مع الألوان)
+           ============================================================ */
+        .logo-img {
+            height: 85px !important;
+            width: auto !important;
+            transition: all 0.3s;
+            margin-top: -5px;
+            margin-bottom: -5px;
+        }
+
+        /* اللوجو في الهيدر الشفاف (دائماً أبيض) */
+        .header .logo-img {
+            filter: brightness(0) invert(1);
+        }
+
+        /* اللوجو عند السكرول (يظهر لونه الأصلي - الذهبي) */
+        .header.scrolled .logo-img {
+            filter: none !important;
+        }
+
+
+
+        @media (max-width: 992px) {
+            .logo-img {
+                height: 60px !important;
+            }
+
+            .header {
+                background-color: rgba(26, 26, 26, 0.95);
+                backdrop-filter: blur(10px);
+            }
+
+            /* في الموبايل الهيدر دائماً غامق فاللوجو أبيض */
+            .logo-img {
+                filter: brightness(0) invert(1);
+            }
+        }
+
+        /* اللوجو عند السكرول في الوضع الفاتح (يصبح ذهبي/أسود) */
+        .header.scrolled .logo-img {
+            filter: invert(61%) sepia(35%) saturate(717%) hue-rotate(358deg) brightness(91%) contrast(89%);
+            height: 72px !important;
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+
+        /* اللوجو عند السكرول في الوضع الداكن (يجب أن يبقى أبيض أو ذهبي فاتح ليظهر) */
+        [data-theme="dark"] .header.scrolled .logo-img {
+            filter: brightness(0) invert(1) !important;
+            /* أبيض */
+            opacity: 0.9;
+        }
+
+        @media (max-width: 992px) {
+            .header.scrolled .logo-img {
+                height: 60px !important;
+            }
+        }
+
+        /* --- تحسين النموذج --- */
+        .form-wrraper {
+            box-shadow: 0 20px 60px var(--shadow-color) !important;
+            border-radius: 24px;
+            border-top: 0;
+            position: relative;
+            overflow: hidden;
+            /* استخدام المتغير للخلفية */
+            background: var(--bg-paper);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* تعديل التدرج في الفورم للوضع الداكن */
+        [data-theme="dark"] .form-wrraper {
+            background: linear-gradient(145deg, #1E1E1E 0%, #161616 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .form-wrraper::after {
+            content: "";
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(197, 160, 89, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .form_heading {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .form_heading::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gold-gradient);
+            border-radius: 2px;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                width: 80px;
+                opacity: 1;
+            }
+
+            50% {
+                width: 120px;
+                opacity: 0.7;
+            }
+        }
+
+        .gfield {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .gfield_label {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+            display: block;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .ginput_container input,
+        .ginput_container select,
+        .ginput_container textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: var(--input-bg);
+            color: var(--text-gray);
+            font-family: 'Cairo', sans-serif;
+            /* الخط داخل الحقول */
+        }
+
+        [data-theme="dark"] .ginput_container input,
+        [data-theme="dark"] .ginput_container select,
+        [data-theme="dark"] .ginput_container textarea {
+            color: #fff;
+            /* النص أبيض في الحقول المظلمة */
+            border-color: #333;
+        }
+
+        .ginput_container input:focus,
+        .ginput_container select:focus,
+        .ginput_container textarea:focus {
+            border-color: var(--primary-color) !important;
+            box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.1), 0 8px 20px rgba(197, 160, 89, 0.05);
+            outline: none;
+            transform: translateY(-2px);
+        }
+
+        .ginput_container input:hover,
+        .ginput_container select:hover,
+        .ginput_container textarea:hover {
+            border-color: #C5A059;
+        }
+
+        .gsection_title {
+            font-size: 18px !important;
+            border-bottom: 2px solid transparent !important;
+            border-image: var(--gold-gradient) 1 !important;
+            padding-bottom: 12px !important;
+            margin-bottom: 25px !important;
+            margin-top: 30px !important;
+            color: var(--dark-color) !important;
+            font-weight: 600 !important;
+            position: relative;
+            padding-right: 20px;
+        }
+
+        .gsection_title::before {
+            content: "✦";
+            position: absolute;
+            right: 0;
+            color: var(--primary-color);
+            font-size: 20px;
+            animation: rotate 6s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .gform_footer button {
+            position: relative;
+            overflow: hidden;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: all 0.4s ease;
+            border-radius: 12px;
+            padding: 15px 40px;
+        }
+
+        .gform_footer button::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .gform_footer button:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .gform_footer button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(197, 160, 89, 0.4);
+        }
+
+        .form-wrraper {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .otgs-development-site-front-end {
+            display: none !important;
+        }
+
+        .stars {
+            color: #C5A059 !important;
+        }
+
+        .typed-cursor {
+            color: var(--primary-color);
+            font-size: 1.2em;
+        }
+
+        .description p {
+            opacity: 0.9;
+        }
+
+        /* ============================================================
+           تعديلات قسم المشاريع (الجديدة)
+           ============================================================ */
+        .projects-section {
+            position: relative;
+            /* 1. تأثير العمق (Parallax) */
+            background-image: url('https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?q=80&w=2574&auto=format&fit=crop');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            z-index: 3;
+        }
+
+        /* طبقة لونية فوق الخلفية لتحسين التباين */
+        .projects-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 15, 15, 0.8);
+            /* زدنا العتامة قليلاً */
+            z-index: 1;
+            backdrop-filter: blur(3px);
+        }
+
+        [data-theme="dark"] .projects-section::before {
+            background-color: rgba(10, 10, 10, 0.9);
+        }
+
+        /* جعل المحتوى يظهر فوق الطبقة اللونية */
+        .projects-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* تغيير لون النصوص الأساسية في هذا القسم لتكون فاتحة */
+        .projects-section .title h2,
+        .projects-section .description p {
+            color: #FFFFFF !important;
+        }
+
+        .projects-section .heading-under-line:after {
+            background: var(--gold-gradient) !important;
+        }
+
+
+        .projects-grid {
+            padding-bottom: 30px;
+        }
+
+        /* 2. التركيز الأفقي (للشاشات الكبيرة) */
+        @media (min-width: 993px) {
+            .projects-grid {
+                display: flex;
+                gap: 20px;
+                height: 550px;
+                /* ارتفاع ثابت للحاوية */
+                align-items: center;
+            }
+
+            .project-card {
+                flex: 1;
+                /* كل كارت يأخذ جزء متساوي */
+                height: 100%;
+                /* ارتفاع الكارت داخل الحاوية */
+                transition: flex 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+                min-width: 0;
+            }
+
+            /* عند مرور الماوس، الكارت يتوسع */
+            .projects-grid:hover .project-card:hover {
+                flex: 4;
+                /* يتوسع ليأخذ مساحة أكبر */
+            }
+
+            /* إخفاء المحتوى الداخلي افتراضياً */
+            .project-content {
+                white-space: nowrap;
+                opacity: 0;
+                transform: translateY(30px);
+                transition: all 0.5s ease 0.2s;
+            }
+
+            /* إظهار المحتوى عند توسع الكارت */
+            .projects-grid:hover .project-card:hover .project-content {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 3. التمرير الأفقي البسيط (للشاشات الصغيرة) */
+        @media (max-width: 992px) {
+            .projects-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                gap: 20px;
+                padding: 10px;
+                padding-bottom: 20px;
+            }
+
+            .project-card {
+                min-width: 320px;
+                scroll-snap-align: center;
+                height: 450px;
+            }
+        }
+
+        .project-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .project-card:hover {
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            border-bottom: 5px solid var(--primary-color);
+        }
+
+        .project-bg-img {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .project-card:hover .project-bg-img {
+            transform: scale(1.15);
+        }
+
+        .project-overlay {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.2) 60%, transparent 100%);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition: all 0.6s ease;
+        }
+
+        .project-card:hover .project-overlay {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(197, 160, 89, 0.2) 100%);
+        }
+
+        .project-content {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            width: 100%;
+            padding: 0 30px;
+            z-index: 2;
+        }
+
+        .project-content h3 {
+            color: #fff !important;
+            font-size: 24px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-btn {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease 0.1s;
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #fff;
+            border: 1px solid var(--primary-color);
+            background: var(--primary-color);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+        }
+
+        .project-card:hover .project-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-btn:hover {
+            background: #fff;
+            color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        /* ============================================================
+           تنسيقات الفوتر
+           ============================================================ */
+        .footer-area {
+            background-color: var(--footer-bg);
+            color: var(--text-gray);
+            position: relative;
+            padding-top: 80px;
+            font-size: 15px;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .footer-widget-heading h3 {
+            color: var(--dark-color);
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-widget-heading h3::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -5px;
+            height: 3px;
+            width: 50px;
+            background: var(--primary-color);
+        }
+
+        .footer-text p {
+            margin-bottom: 14px;
+            line-height: 28px;
+            color: var(--text-gray);
+        }
+
+        .footer-logo h2 {
+            color: var(--primary-color) !important;
+            font-weight: 700 !important;
+            font-family: 'Cairo', sans-serif !important;
+            /* توحيد الخط */
+        }
+
+        .footer-menu ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .footer-menu ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-menu ul li a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        .footer-menu ul li a:hover {
+            color: var(--primary-color);
+            padding-right: 5px;
+        }
+
+        .contact-list li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            color: var(--text-gray);
+        }
+
+        .contact-list i {
+            color: var(--primary-color);
+            margin-left: 10px;
+            font-size: 18px;
+            margin-top: 5px;
+        }
+
+        /* تحسين مظهر الأرقام في الفوتر */
+        .contact-list span {
+            font-family: 'Montserrat', 'Cairo', sans-serif;
+        }
+
+        .footer-social-icon a {
+            color: #555 !important;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            display: inline-block;
+            background: #fff;
+            border-radius: 50%;
+            margin-left: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            font-size: 16px !important;
+        }
+
+        [data-theme="dark"] .footer-social-icon a {
+            background: #333;
+            color: #ccc !important;
+        }
+
+        .footer-social-icon a:hover {
+            background: var(--primary-color);
+            color: #fff !important;
+            transform: translateY(-3px);
+        }
+
+        .copyright-area {
+            background: var(--bg-soft-gray);
+            padding: 20px 0;
+            margin-top: 50px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .copyright-text p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        /* ============================================================
+           Lightbox
+           ============================================================ */
+        .lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease-in-out;
+            cursor: zoom-out;
+        }
+
+        .lightbox-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 4px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9) translateY(20px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            cursor: default;
+        }
+
+        .lightbox-overlay.active .lightbox-img {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: #fff;
+            font-size: 35px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            line-height: 1;
+            z-index: 10001;
+        }
+
+        .lightbox-close:hover {
+            transform: rotate(90deg);
+            color: var(--primary-color);
+        }
+
+
+    </style>
+    <style>
+        /* ... (احتفظ بالمتغيرات والألوان القديمة كما هي) ... */
+
+        /* ============================================================
+           إضافات "كسر الجمود" (Nature Style)
+           ============================================================ */
+
+        /* 1. فواصل متموجة بين الأقسام (Wave Separators) */
+        .custom-shape-divider-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+            z-index: 2;
+        }
+
+        .custom-shape-divider-bottom svg {
+            position: relative;
+            display: block;
+            width: calc(155% + 1.3px);
+            height: 120px;
+        }
+
+        .custom-shape-divider-bottom .shape-fill {
+            fill: var(--bg-soft-gray);
+            /* نفس لون القسم التالي لدمجهم */
+        }
+
+        /* 2. تكسير شبكة المشاريع (Staggered Grid) */
+        @media (min-width: 993px) {
+            /* .projects-grid {
+                align-items: center;
+            }
+            .project-card:nth-child(2) {
+                transform: translateY(60px);
+                margin-bottom: -60px;
+            }
+            .project-card:nth-child(1),
+            .project-card:nth-child(3) {
+                transform: translateY(-20px);
+            } */
+        }
+
+        /* 3. صور عضوية (Organic Shapes) - لقسم من نحن */
+        .blob-image {
+            border-radius: 64% 36% 27% 73% / 55% 58% 42% 45%;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            box-shadow: 20px 20px 0px rgba(189, 149, 82, 0.2);
+            /* ظل ناعم بدلاً من المصمت */
+        }
+
+        .blob-image:hover {
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        }
+
+        /* 4. تداخل المحتوى (Overlapping Content) */
+        .overlap-content-box {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: -80px;
+            /* سحب المحتوى للأعلى ليتداخل مع الصورة */
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        [data-theme="dark"] .overlap-content-box {
+            background: rgba(36, 36, 36, 0.9);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* تعديل الصور المتناثرة (Collage) */
+        .scattered-images {
+            position: relative;
+            height: 500px;
+        }
+
+        .scattered-images .img-item {
+            position: absolute;
+            transition: all 0.5s ease;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px var(--shadow-color);
+        }
+
+        .scattered-images .img-1 {
+            top: 0;
+            right: 0;
+            width: 60%;
+            z-index: 1;
+        }
+
+        .scattered-images .img-2 {
+            bottom: 0;
+            left: 10%;
+            width: 50%;
+            z-index: 2;
+            border: 5px solid var(--bg-offwhite);
+        }
+
+        .scattered-images .img-3 {
+            top: 20%;
+            left: 0;
+            width: 30%;
+            z-index: 3;
+        }
+
+        .scattered-images:hover .img-2 {
+            transform: translateY(-20px) scale(1.05);
+        }
+    </style>
+</head>
+
+<body class="rtl home page-template-default page page-id-383">
+
+    <div id="app">
+        <header class="header fixed-top">
+            <div class="top-bar">
+                <div class="container">
+                    <div class="top-bar-contact">
+                        <a href="tel:+201154195593">
+                            201154195593+
+                            <svg xmlns@="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg>
+                        </a>
+                        <a href="mailto:info@fathyhosny.com">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+                            info@fathyhosny.com
+                        </a>
+                    </div>
+                    <div class="top-bar-social">
+                        <a href="https://www.facebook.com/FathyHosnyDesignss/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 320 512">
+                                <path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z" />
+                            </svg>
+                        </a>
+
+                        <a href="https://www.instagram.com/fathyhosny.interiordesign/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 448 512">
+                                <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" />
+                            </svg>
+                        </a>
+
+                        <a href="https://www.behance.net/fathyhosny274012" target="_blank" rel="noopener noreferrer" aria-label="Behance">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 576 512">
+                                <path d="M232 237.2c31.8-15.2 48.4-38.2 48.4-74 0-70.6-52.6-87.8-113.3-87.8H0v354.4h171.8c64.4 0 124.9-30.9 124.9-102.9 0-44.5-21.1-77.4-64.7-89.7zM77.9 135.9H151c28.1 0 53.4 7.9 53.4 40.5 0 30.1-19.7 42.2-47.5 42.2h-79v-82.7zm83.3 233.7H77.9V272h84.9c34.3 0 56 14.3 56 50.6 0 35.8-25.9 47-57.6 47zm358.5-240.7H376V94h143.7v34.9zM576 305.2c0-75.9-44.4-139.2-124.9-139.2-78.2 0-131.3 58.8-131.3 135.8 0 79.9 50.3 134.7 131.3 134.7 61.3 0 101-27.6 120.1-86.3H509c-6.7 21.9-34.3 33.5-55.7 33.5-41.3 0-63-24.2-63-65.3h185.1c.3-4.2.6-8.7.6-13.2zM390.4 274c2.3-33.7 24.7-54.8 58.5-54.8 35.4 0 53.2 20.8 56.2 54.8H390.4z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <nav class="navbar navbar-expand-lg navbar-light p-0">
+                <div class="container-fluid py-0">
+                    <div class="spacer-half-half d-lg-block hide-on-scroll"></div>
+                    <style>
+                        .header{
+                            padding-top:0 !important ;
+                        }
+                    </style>
+                    <nav class="navbar navbar-expand-lg header-menu w-100 py-0 px-3 p-md-0">
+                        <a class="brand d-block" href="#">
+                            <img class="img-fluid logo-img" src="logo.png" alt="Fathy Hosny interior design">
+                        </a>
+
+                        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#PrimaryMenu" aria-controls="PrimaryMenu" aria-expanded="false"
+                            aria-label="Toggle navigation">
+                            <svg width="24" height="24" viewBox="0 0 18 18" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M16 14H2C0.897 14 0 14.897 0 16C0 17.103 0.897 18 2 18H16C17.103 18 18 17.103 18 16C18 14.897 17.103 14 16 14ZM16 7H2C0.897 7 0 7.897 0 9C0 10.103 0.897 11 2 11H16C17.103 11 18 10.103 18 9C18 7.897 17.103 7 16 7ZM16 0H2C0.897 0 0 0.897 0 2C0 3.103 0.897 4 2 4H16C17.103 4 18 3.103 18 2C18 0.897 17.103 0 16 0Z"
+                                    fill="#fff" />
+                            </svg>
+                        </button>
+
+                        <div class="collapse navbar-collapse primary-menu justify-content-center" id="PrimaryMenu">
+                            <div class="menu-main-menu-ar-container">
+                                <ul id="menu-main-menu-ar" class="navbar-nav primary-nav nav w-100">
+                                    <li class="menu-item nav-item active"><a class="nav-link" href="#banner">الصفحة
+                                            الرئيسية</a></li>
+                                    <li class="menu-item nav-item"><a class="nav-link" href="#projects">المشاريع</a>
+                                    </li>
+                                    <li class="menu-item nav-item"><a class="nav-link" href="#about-founder">من نحن</a>
+                                    </li>
+                                    <li class="menu-item nav-item"><a class="nav-link" href="#services">الخدمات</a></li>
+                                    <li class="menu-item nav-item"><a class="nav-link" href="#form">اتصل بنا</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+            </nav>
+        </header>
+
+        <main id="main" class="main">
+            <section class="banner bg-img d-flex align-items-center position-relative overflow-hidden"
+                style="height: 100vh;" id="banner">
+                <div class="overlay dark z-index-1"
+                    style="background: linear-gradient(rgba(0,0,0,0.3 ), rgba(0,0,0,0.6));"></div>
+
+                <div class="video-container" id="videoWithJs"
+                    style="position: absolute; top:0; left:0; width:100%; height:100%;">
+                    <img src="1.jpg" class="hero-slide active" alt="Interior Design 1">
+                    <img src="00 copy.jpg" class="hero-slide" alt="Interior Design 2">
+                    <img src="3.jpg" class="hero-slide" alt="Interior Design 3">
+                    <img src="4.jpg" class="hero-slide" alt="Interior Design 4">
+                    <img src="7 copy.jpg" class="hero-slide" alt="Interior Design 5">
+                    <img src="8 copy.jpg" class="hero-slide" alt="Interior Design 6">
+                </div>
+
+                <div class="container-fluid position-relative z-index-2">
+                    <div class="spacer-180"></div>
+                    <div class="row justify-content-center">
+                        <div class="col-lg-7 m-auto">
+                            <div class="spacer-25"></div>
+
+                            <div class="content text-center font-28-deep font-weight-400-deep text-light-deep line-height-44-deep"
+                                data-aos="fade-up" data-aos-delay="100" style="min-height: 100px;">
+                                <span id="typed-output"></span>
+                            </div>
+                            <div class="spacer-65"></div>
+                            <div class="button text-center" data-aos="fade-up" data-aos-delay="200">
+                                <a class="main-btn mx-1 mb-2" href="#form">ابقى على تواصل</a>
+                                <a class="main-btn white mx-1 mb-2" href="https://wa.me/+201154195593">واتس اب</a>
+                            </div>
+                            <div class="spacer-85"></div>
+                            <div class="scroll">
+                                <a class="scroll-to" href="#projects">
+                                    <span class="m_scroll_arrows">
+                                        <svg width="19" height="13" viewBox="0 0 19 13" fill="none">
+                                            <path
+                                                d="M18.6667 6V0L9.33341 6.66667L8.01086e-05 0V6L9.33341 12.6667L18.6667 6Z"
+                                                fill="white" />
+                                        </svg>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="spacer-80"></div>
+                </div>
+            </section>
+
+            <section class="projects-section overflow-hidden" id="projects">
+                <div class="spacer-80"></div>
+                <div class="container">
+                    <div class="row align-items-end mb-5">
+                        <div class="col-lg-7" data-aos="fade-left">
+                            <div class="title">
+                                <h2 class="font-32 font-weight-600 line-height-52 heading-under-line mb-3">استكشاف
+                                    إبداعاتنا</h2>
+                            </div>
+                            <div class="description">
+                                <p class="font-18 font-weight-400 line-height-28 mb-0">
+                                    أهدف إلى تصميم الواقع، وتقديم تصميم داخلي فاخر يجمع بين الجودة العالية واللمسة
+                                    الفنية غير التقليدية.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-lg-5 text-lg-end mt-4 mt-lg-0" data-aos="fade-right">
+                            <a class="main-btn primary" href="#">شاهد كل المشاريع</a>
+                        </div>
+                    </div>
+
+                    <div class="projects-grid">
+                        <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                            <a href="#" class="d-block h-100">
+                                <div class="project-bg-img"
+                                    style="background-image: url('https://wayout-interior.com/app/uploads/2024/04/1720023192_829_392607_f1-1024x1024.jpg' );">
+                                </div>
+                                <div class="project-overlay"></div>
+                                <div class="project-content text-center">
+                                    <h3 class="text-white font-24 font-weight-700 mb-1">حمام مودرن</h3>
+                                    <span class="project-btn">استعراض التفاصيل</span>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+                            <a href="#" class="d-block h-100">
+                                <div class="project-bg-img"
+                                    style="background-image: url('https://wayout-interior.com/app/uploads/2024/04/1720023195_168_229031_f11-1024x1024.jpg' );">
+                                </div>
+                                <div class="project-overlay"></div>
+                                <div class="project-content text-center">
+                                    <h3 class="text-white font-24 font-weight-700 mb-1">غرفة نوم رئيسية</h3>
+                                    <span class="project-btn">استعراض التفاصيل</span>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="project-card" data-aos="fade-up" data-aos-delay="500">
+                            <a href="#" class="d-block h-100">
+                                <div class="project-bg-img"
+                                    style="background-image: url('https://wayout-interior.com/app/uploads/2024/04/1720023198_899_179287_f5-1024x768.jpg' );">
+                                </div>
+                                <div class="project-overlay"></div>
+                                <div class="project-content text-center">
+                                    <h3 class="text-white font-24 font-weight-700 mb-1">غرفة المعيشة</h3>
+                                    <span class="project-btn">استعراض التفاصيل</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="spacer-100"></div>
+            </section>
+            <div class="spacer-100"></div>
+
+            <section class="about-founder overflow-hidden" id="about-founder">
+                <div class="spacer-120"></div>
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6 px-lg-0 mb-5 mb-lg-0">
+                            <div class="image text-center text-lg-start">
+                                <div class="image_cover w-md-90 position-relative d-inline-block">
+                                    <img class="w-100 object-fit-cover blob-image" src="en.Fathy.jpeg" alt="فتحي حسني"
+                                        style="height: 500px;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 mx-auto px-lg-0" style="margin-right: -50px; z-index: 10;">
+                            <div class="overlap-content-box" data-aos="fade-right">
+                                <h4 class="sub_heading font-18 text-black font-weight-400 line-height-28 mb-2">مهندس
+                                    تصميم داخلي</h4>
+                                <h2 class="heading font-32 text-primary font-weight-700 line-height-52 mb-0">فتحى حسني
+                                </h2>
+                                <div class="spacer-25"></div>
+                                <div class="content font-18-deep font-weight-400-deep line-height-28-deep mb-3"
+                                    style="min-height: 100px;">
+                                    <p style="text-align: right; color: var(--text-gray);">
+                                        شركة أسسها فتحي حسني عام 2020. محمد، مصمم داخلي ماهر، ترك علامة في مصر والمملكة العربية السعودية بمجموعة متنوعة من التصميمات الإبداعية والعملية. يشتهرون بمزج الأسلوب والتطبيق العملي، ويتجلى التزامهم بالتميز في التصميم في الاهتمام الدقيق بالتفاصيل والمفاهيم المبتكرة. ومع التركيز على إنشاء مساحات تتماشى مع أذواق العملاء، يواصل المالك تشكيل الصناعة من خلال الخبرة والذوق الفني.
+                                    </p>
+                                </div>
+                                <div class="spacer-30"></div>
+                                <div class="buttons d-flex gap-32">
+                                    <div class="button"><a class="main-btn white"
+                                            style="color: #333; border: 1px solid #ddd !important;" href="#">اعرف
+                                            آكثر</a></div>
+                                    <div class="button"><a class="main-btn primary" href="#form">ابقى على تواصل</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="services-section" id="services" style="background-color: var(--bg-soft-gray); padding-top: 100px; padding-bottom: 100px;">
+                <div class="container">
+                    <div class="section-title text-center mb-5" data-aos="fade-up">
+                        <h2 class="font-32 font-weight-600 line-height-52 heading-under-line d-inline-block" style="color: var(--dark-color);">خدماتنا</h2>
+                        <p class="mt-3 font-18" style="color: var(--text-gray);">نقدم مجموعة شاملة من خدمات التصميم والتشطيب لتلبية كافة احتياجاتكم</p>
+                    </div>
+
+                    <!-- Service 1: Residential Design -->
+                    <div class="row align-items-center mb-5 pb-5">
+                        <div class="col-lg-6 order-lg-2 mb-4 mb-lg-0" data-aos="fade-left">
+                            <div class="service-img-wrapper position-relative overflow-hidden rounded-4 shadow-lg">
+                                <img src="https://meccadesigns.com/wp-content/uploads/2024/01/RESIDENTIAL-DESIGN-2.webp" alt="تصميم سكني" class="img-fluid w-100 object-fit-cover" style="height: 400px;">
+                                <div class="overlay-gradient"></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 order-lg-1" data-aos="fade-right">
+                            <h3 class="font-28 font-weight-700 mb-3" style="color: var(--primary-color);">تصميم سكني</h3>
+                            <p class="font-16 line-height-28" style="color: var(--text-gray);">
+                                بدءًا من الأساسات الخام وحتى التصميمات الداخلية الرائعة، فإننا نعمل علي بث الحياة في المشاريع السكنية. يتميز فريقنا الهندسي المحترف بالتنفيذ السريع والالتزام الثابت بمعايير التميز. نُنسج خيطًا ذهبيًا من الجمال يضيء كل ركن، ويلبي كافة الأذواق ويضمن تناغماً مثالياً. يتم تحقيق سيمفونية الجمال هذه من خلال أجود المواد، والتفاعل المتقن للألوان، والاهتمام الدقيق بالتفاصيل - كل ذلك يبلغ ذروته في ملاذ من الراحة مصمم خصيصًا لتلبية رغباتك الفريدة.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Service 2: Apartment Finishing -->
+                    <div class="row align-items-center mb-5 pb-5">
+                        <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                            <div class="service-img-wrapper position-relative overflow-hidden rounded-4 shadow-lg">
+                                <img src="https://meccadesigns.com/wp-content/uploads/2024/01/APARTMENTS-FINISHING.webp" alt="تشطيب الشقق" class="img-fluid w-100 object-fit-cover" style="height: 400px;">
+                                <div class="overlay-gradient"></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6" data-aos="fade-left">
+                            <h3 class="font-28 font-weight-700 mb-3" style="color: var(--primary-color);">تشطيب الشقق</h3>
+                            <p class="font-16 line-height-28" style="color: var(--text-gray);">
+                                تضفي لمساتنا على الشقق السكنية سحر التحول، ونفتخر بإرث من الخبرة في هذا المجال. خبرتنا ومعرفتنا التي تم صقلها بدقة من خلال عدد لا يحصى من المشاريع، هي بمثابة حجر الأساس في نجاحنا.
+                                <br>
+                                ننسق سيمفونية من الجماليات، ونعمل على موازنة معادلة الجمال بدقة مع روح كل مساحة. الألوان، المنتقاة بعناية مثل المجوهرات الثمينة، والمواد المصنوعة بدقة، تتضافر جميعها لتعكس رغباتك الفريدة.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Service 3: Villa Finishing -->
+                    <div class="row align-items-center mb-5 pb-5">
+                        <div class="col-lg-6 order-lg-2 mb-4 mb-lg-0" data-aos="fade-left">
+                            <div class="service-img-wrapper position-relative overflow-hidden rounded-4 shadow-lg">
+                                <img src="https://meccadesigns.com/wp-content/uploads/2024/01/VILLA-FINISHING.webp" alt="تشطيب الفيلا" class="img-fluid w-100 object-fit-cover" style="height: 400px;">
+                                <div class="overlay-gradient"></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 order-lg-1" data-aos="fade-right">
+                            <h3 class="font-28 font-weight-700 mb-3" style="color: var(--primary-color);">تشطيب الفيلا</h3>
+                            <p class="font-16 line-height-28" style="color: var(--text-gray);">
+                                جلب الحياة إلى فيلا أحلامك ينطوي على لمسات معقدة تعمل على زيادة المساحة إلى أقصى حد. يقدم فريقنا، الذي يتمتع بخبرة لسنوات، جودة استثنائية وإنجازًا سريعًا.
+                                <br><br>
+                                <strong style="color: var(--dark-color);">التشطيبات الخارجية:</strong> تضيف هذه المرحلة الحاسمة لمسة من الجمال من خلال مزج المعرفة الهندسية لخلق مظهر خارجي أنيق ومتوازن.
+                                <br>
+                                <strong style="color: var(--dark-color);">التشطيبات الداخلية:</strong> نقوم بتحويل الجزء الداخلي من الفيلا الخاصة بك من صدفة إلى مساحة نابضة بالحياة، بدءاً من التأسيس وحتى الديكورات النهائية.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Service 4: Office Finishing -->
+                    <div class="row align-items-center">
+                        <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                            <div class="service-img-wrapper position-relative overflow-hidden rounded-4 shadow-lg">
+                                <img src="https://meccadesigns.com/wp-content/uploads/2024/05/OFFICES-FINISHING-1.webp" alt="تشطيب المكاتب" class="img-fluid w-100 object-fit-cover" style="height: 400px;">
+                                <div class="overlay-gradient"></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6" data-aos="fade-left">
+                            <h3 class="font-28 font-weight-700 mb-3" style="color: var(--primary-color);">تشطيب المكاتب</h3>
+                            <p class="font-16 line-height-28" style="color: var(--text-gray);">
+                                نحن نسد الفجوة بين الأناقة المستمرة والذوق الحديث عندما يتعلق الأمر بتصميم المكاتب. نحن نضمن مزيجًا سلسًا من التطبيق العملي والاحترافية، للتأكد من أن مكتبك يبدو جيدًا أثناء العمل.
+                                <br>
+                                نحن نقدم جودة عالية بأسعار عادلة، وندرك أن الوقت ثمين. ولهذا السبب نعطي الأولوية لأوقات التسليم السريعة، خاصة بالنسبة للمشاريع الكبيرة.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="spacer-80"></div>
+
+            <section class="contact-us" id="form" style="background-color: var(--footer-bg );">
+                <div class="container">
+                    <div class="col-lg-10 m-auto px-md-4">
+                        <div class="form-wrraper bg-white p-4 p-md-5">
+                            <h3 class="form_heading text-center font-32 font-weight-700 line-height-52 mb-0"
+                                style="color: var(--primary-color) !important;">طلب عرض سعر</h3>
+                            <div class="spacer-40"></div>
+                            <div class="form" data-aos="fade" data-aos-duration="1000">
+                                <form>
+                                    <div class="gform-body">
+                                        <div class="gfield">
+                                            <h3 class="gsection_title"
+                                                style="font-size: 18px; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 20px; color: var(--dark-color);">
+                                                املأ معلوماتك الشخصية</h3>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12 col-lg-6">
+                                                <div class="gfield">
+                                                    <label class="gfield_label">الاسم الكامل*</label>
+                                                    <div class="ginput_container"><input type="text" class="large"
+                                                            placeholder="" required></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-lg-6">
+                                                <div class="gfield">
+                                                    <label class="gfield_label">رقم الهاتف*</label>
+                                                    <div class="ginput_container"><input type="tel" class="large"
+                                                            placeholder="" required></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="gfield">
+                                            <h3 class="gsection_title"
+                                                style="font-size: 18px; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 20px; margin-top: 20px; color: var(--dark-color);">
+                                                املأ تفاصيل مشروعك</h3>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12 col-lg-6">
+                                                <div class="gfield">
+                                                    <label class="gfield_label">نوع المشروع*</label>
+                                                    <div class="ginput_container">
+                                                        <select class="large">
+                                                            <option value="شقة">شقة</option>
+                                                            <option value="فيلا">فيلا</option>
+                                                            <option value="تاون هاوس">تاون هاوس</option>
+                                                            <option value="تجاري">تجاري</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-lg-6">
+                                                <div class="gfield">
+                                                    <label class="gfield_label">مساحة المشروع*</label>
+                                                    <div class="ginput_container"><input type="text" class="large"
+                                                            required></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12 col-lg-6">
+                                                <div class="gfield">
+                                                    <label class="gfield_label">الميزانية*</label>
+                                                    <div class="ginput_container"><input type="text" class="large"
+                                                            placeholder="يرجى تقديم نطاق تقريبي" required></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-lg-6">
+                                                <div class="gfield">
+                                                    <label class="gfield_label">الموقع (العنوان)*</label>
+                                                    <div class="ginput_container"><input type="text" class="large"
+                                                            required></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="gfield">
+                                            <label class="gfield_label">مزيد من التفاصيل</label>
+                                            <div class="ginput_container"><textarea class="textarea medium"
+                                                    rows="5"></textarea></div>
+                                        </div>
+                                    </div>
+                                    <div class="gform_footer top_label text-center mt-4">
+                                        <button class="primary-btn border-0 main-btn"
+                                            style="width: 100%; max-width: 300px; padding: 15px 30px; cursor: pointer;"><span>أحصل
+                                                علي عرض سعر</span></button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="spacer-80"></div>
+            </section>
+        </main>
+
+        <footer class="footer-area">
+            <div class="container">
+                <div class="row">
+
+                    <div class="col-xl-4 col-lg-4 mb-50">
+                        <div class="footer-widget">
+                            <div class="footer-logo mb-3">
+                                <a href="index.html">
+                                    <img src="logo.png" alt="Fathy Hosny" class="footer-logo">
+                                </a>
+                            </div>
+                            <div class="footer-text">
+                                <p>تجمع تصميماتنا بين الجمال والتطبيق العملي، مما يوفر مساحات مذهلة وفعالة تعكس شخصيتك.
+                                </p>
+                            </div>
+
+                            <div class="footer-social-icon mt-4">
+                                <span class="d-block mb-2 font-weight-bold" style="color: var(--dark-color);">تابعنا
+                                    على:</span>
+
+                                <a href="https://www.facebook.com/FathyHosnyDesignss/" target="_blank"
+                                    rel="noopener noreferrer" aria-label="Facebook">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                        viewBox="0 0 320 512">
+                                        <path
+                                            d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z" />
+                                    </svg>
+                                </a>
+
+                                <a href="https://www.instagram.com/fathyhosny.interiordesign/" target="_blank"
+                                    rel="noopener noreferrer" aria-label="Instagram">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                        viewBox="0 0 448 512">
+                                        <path
+                                            d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" />
+                                    </svg>
+                                </a>
+
+                                <a href="https://www.behance.net/fathyhosny274012" target="_blank"
+                                    rel="noopener noreferrer" aria-label="Behance">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                        viewBox="0 0 576 512">
+                                        <path
+                                            d="M232 237.2c31.8-15.2 48.4-38.2 48.4-74 0-70.6-52.6-87.8-113.3-87.8H0v354.4h171.8c64.4 0 124.9-30.9 124.9-102.9 0-44.5-21.1-77.4-64.7-89.7zM77.9 135.9H151c28.1 0 53.4 7.9 53.4 40.5 0 30.1-19.7 42.2-47.5 42.2h-79v-82.7zm83.3 233.7H77.9V272h84.9c34.3 0 56 14.3 56 50.6 0 35.8-25.9 47-57.6 47zm358.5-240.7H376V94h143.7v34.9zM576 305.2c0-75.9-44.4-139.2-124.9-139.2-78.2 0-131.3 58.8-131.3 135.8 0 79.9 50.3 134.7 131.3 134.7 61.3 0 101-27.6 120.1-86.3H509c-6.7 21.9-34.3 33.5-55.7 33.5-41.3 0-63-24.2-63-65.3h185.1c.3-4.2.6-8.7.6-13.2zM390.4 274c2.3-33.7 24.7-54.8 58.5-54.8 35.4 0 53.2 20.8 56.2 54.8H390.4z" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-2 col-lg-2 col-md-6 mb-30">
+                        <div class="footer-widget">
+                            <div class="footer-widget-heading">
+                                <h3>روابط سريعة</h3>
+                            </div>
+                            <div class="footer-menu">
+                                <ul>
+                                    <li><a href="#">الرئيسية</a></li>
+                                    <li><a href="#about">من نحن</a></li>
+                                    <li><a href="#services">الخدمات</a></li>
+                                    <li><a href="#projects">المشاريع</a></li>
+                                    <li><a href="#form">اتصل بنا</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-6 mb-50">
+                        <div class="footer-widget">
+                            <div class="footer-widget-heading">
+                                <h3>الهاتف والعنوان</h3>
+                            </div>
+                            <ul class="list-unstyled contact-list">
+                                <li>
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>القاهرة، مصر - التجمع الخامس، شارع التسعين</span>
+                                </li>
+                                <li>
+                                    <i class="fas fa-phone"></i>
+                                    <span style="direction: ltr;">⁦+20 11 54195593⁩</span>
+                                </li>
+                                <li>
+                                    <i class="fas fa-envelope"></i>
+                                    <span>info@fathyhosny.com</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-6 mb-50">
+                        <div class="footer-widget">
+                            <div class="footer-widget-heading">
+                                <h3>خرائط جوجل</h3>
+                            </div>
+                            <div class="footer-map">
+                                <iframe
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d55251.377099646166!2d31.22344483243896!3d30.05948381032135!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583fa60b21beeb%3A0x79df8294e8c238de!2z2KfZhNmC2KfZh9ix2KnYjCDZhdit2KfZgdi42Kkg2KfZhNmC2KfZh9ix2KnigKw!5e0!3m2!1sar!2seg!4v1716715514000!5m2!1sar!2seg"
+                                    width="100%" height="200"
+                                    style="border:0; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1 );"
+                                    allowfullscreen="" loading="lazy">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright-area">
+                <div class="container">
+                    <div class="row text-center">
+                        <div class="col-12 copyright-text">
+                            <p>جميع الحقوق محفوظة © 2025 </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <div class="lightbox-overlay" id="lightbox">
+            <span class="lightbox-close">×</span>
+            <img src="" alt="Project Image" class="lightbox-img" id="lightbox-img">
+        </div>
+
+
+
+    </div>
+    <div class="fluid-scroll-container">
+        <div class="fluid-track"></div>
+
+        <div class="liquid-cursor" id="liquidCursor">
+            <div class="liquid-drop"></div>
+            <div class="liquid-splash"></div>
+        </div>
+
+        <div class="floating-counter" id="floatingCounter">00%</div>
+    </div>
+
+    <style>
+        /* =========================================
+   Golden Fluid Scroll System
+   ========================================= */
+        .fluid-scroll-container {
+            position: fixed;
+            top: 0;
+            left: 25px;
+            /* مسافة مناسبة من اليسار */
+            height: 100vh;
+            width: 2px;
+            /* خط رفيع جداً للأناقة */
+            z-index: 10000;
+            pointer-events: none;
+        }
+
+        /* المسار (الخيط الرفيع ) */
+        .fluid-track {
+            position: absolute;
+            width: 1px;
+            height: 100%;
+            background: rgba(189, 149, 82, 0.2);
+            /* ذهبي باهت جداً */
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* حاوية القطرة */
+        .liquid-cursor {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            transition: top 0.1s cubic-bezier(0.1, 0.5, 0.5, 1);
+            /* حركة ناعمة */
+            will-change: top, transform;
+        }
+
+        /* القطرة الذهبية نفسها */
+        .liquid-drop {
+            width: 14px;
+            height: 14px;
+            background: var(--gold-gradient);
+            /* نفس تدرج موقعك */
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            /* الإضاءة والظلال لجعلها تبدو ثلاثية الأبعاد */
+            box-shadow:
+                inset -2px -2px 6px rgba(0, 0, 0, 0.3),
+                /* ظل داخلي */
+                inset 2px 2px 6px rgba(255, 255, 255, 0.8),
+                /* لمعة الإضاءة */
+                0 0 15px rgba(189, 149, 82, 0.6),
+                /* توهج خارجي */
+                0 10px 20px rgba(0, 0, 0, 0.15);
+            /* ظل ساقط */
+
+            transition: all 0.2s ease;
+            z-index: 2;
+        }
+
+        /* تأثير "الذيل" أو التناثر عند الحركة السريعة */
+        .liquid-splash {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: inherit;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            filter: blur(4px);
+            transition: all 0.2s;
+        }
+
+        /* العداد الرقمي (Minimalist) */
+        .floating-counter {
+            position: absolute;
+            left: 30px;
+            /* يظهر يمين الخط */
+            top: 0;
+            /* سيتم تحديثه بالجافاسكريبت ليتبع القطرة */
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--primary-color);
+            transform: translateY(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* =========================================
+       Animation States (حالات الحركة)
+       ========================================= */
+
+        /* حالة السكرول (يتم إضافتها بالجافاسكريبت) */
+        .liquid-cursor.is-moving .liquid-drop {
+            transform: translate(-50%, -50%) scale(0.8, 1.3);
+            /* تمطيط القطرة عمودياً */
+            box-shadow: 0 0 25px rgba(189, 149, 82, 0.8);
+            /* زيادة التوهج */
+        }
+
+        .liquid-cursor.is-moving .liquid-splash {
+            opacity: 0.6;
+            height: 40px;
+            /* ذيل طويل */
+            width: 2px;
+            transform: translate(-50%, -80%);
+            /* الذيل للأعلى لأننا ننزل */
+        }
+
+        /* إظهار الرقم عند الحركة */
+        .fluid-scroll-container.active .floating-counter {
+            opacity: 1;
+        }
+
+        /* إخفاء في الموبايل */
+        @media (max-width: 992px) {
+            .fluid-scroll-container {
+                display: none;
+            }
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+    <script>
+        AOS.init({
+            once: false, // لجعل الأنيميشن يعمل في كل مرة تمرير
+            duration: 800, // مدة الأنيميشن
+        });
+
+
+
+
+        // تغيير الوان الهيدر عند السكرول
+        window.addEventListener('scroll', function () {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 1. تأثير الكتابة في البانر (الرئيسية)
+        var typedBanner = new Typed('#typed-output', {
+            strings: [
+                "عزز نمط حياتك.",
+                "حوّل بيئتك حيث تتلاقى الرؤية والتصميم.",
+                "تصميمات عصرية تناسب ذوقك الرفيع.",
+                "خبرة تمتد لأكثر من 7 سنوات في مجال الديكور."
+            ],
+            typeSpeed: 50,
+            backSpeed: 24,
+            backDelay: 2000,
+            loop: true,
+            showCursor: true,
+            cursorChar: '|'
+        });
+
+
+
+        // ============================================
+        // 3. كود تفعيل القوائم عند السكرول (ScrollSpy)
+        // ============================================
+        const navLinks = document.querySelectorAll('.header .nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+
+            // نتحقق من كل رابط في القائمة
+            navLinks.forEach(link => {
+                // نأخذ الـ ID من الرابط (مثل #projects نحذف الشباك يبقى projects)
+                const sectionId = link.getAttribute('href').replace('#', '');
+                const section = document.getElementById(sectionId);
+
+                if (section) {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+
+                    // إذا كان السكرول الحالي داخل حدود هذا القسم
+                    // (-200 لتعويض ارتفاع الهيدر وجعل التجربة أفضل)
+                    if (window.scrollY >= (sectionTop - 200)) {
+                        current = sectionId;
+                    }
+                }
+            });
+
+            // الآن نقوم بتفعيل الرابط المناسب
+            navLinks.forEach(link => {
+                const li = link.parentElement;
+                li.classList.remove('active');
+
+                // إذا كان الرابط يشير للقسم الحالي
+                if (link.getAttribute('href').includes(current) && current !== "") {
+                    li.classList.add('active');
+                }
+            });
+
+            // حالة خاصة: إذا كنا في أعلى الصفحة تماماً (الرئيسية)
+            if (window.scrollY < 100) {
+                // إزالة التفعيل من الكل وتفعيله للأول فقط
+                navLinks.forEach(link => link.parentElement.classList.remove('active'));
+                const homeLink = document.querySelector('.header .nav-item:first-child');
+                if (homeLink) homeLink.classList.add('active');
+            }
+        });
+
+        // ============================================
+        // 4. كود تشغيل الـ Lightbox (عرض الصور) - (تمت إضافته)
+        // ============================================
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.querySelector('.lightbox-close');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        // عند الضغط على أي كارت مشروع
+        projectCards.forEach(card => {
+            card.addEventListener('click', function (e) {
+                e.preventDefault(); // منع الرابط الافتراضي
+
+                // استخراج رابط الصورة من الخلفية
+                const bgDiv = this.querySelector('.project-bg-img');
+                const style = window.getComputedStyle(bgDiv);
+                let bgUrl = style.backgroundImage;
+
+                // تنظيف الرابط للحصول على URL فقط
+                bgUrl = bgUrl.replace(/^url\(['"]?/, '').replace(/['"]?\)$/, '');
+
+                // وضع الرابط وعرض النافذة
+                lightboxImg.src = bgUrl;
+                lightbox.classList.add('active');
+            });
+        });
+
+        // دالة الإغلاق
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            setTimeout(() => {
+                lightboxImg.src = '';
+            }, 400);
+        }
+
+        // مستمعات أحداث الإغلاق
+        closeBtn.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', function (e) {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                closeLightbox();
+            }
+        });
+        // ============================================
+        // Physics-Based Liquid Scroll
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('.fluid-scroll-container');
+            const cursor = document.getElementById('liquidCursor');
+            const drop = cursor.querySelector('.liquid-drop');
+            const counter = document.getElementById('floatingCounter');
+
+            let isScrolling;
+            let lastScrollTop = 0;
+
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.body.scrollHeight - window.innerHeight;
+                const scrollPercent = (scrollTop / docHeight) * 100;
+
+                // 1. حساب السرعة (لعمل تأثير التمطيط)
+                const velocity = Math.abs(scrollTop - lastScrollTop);
+                // كلما زادت السرعة، زاد التمطط (بحد أقصى)
+                const stretch = Math.min(1 + (velocity * 0.01), 1.5);
+
+                // 2. تحديث المواقع
+                requestAnimationFrame(() => {
+                    // موقع القطرة
+                    cursor.style.top = `${scrollPercent}%`;
+
+                    // موقع العداد (يتبع القطرة)
+                    counter.style.top = `${scrollPercent}%`;
+                    counter.innerText = Math.round(scrollPercent).toString().padStart(2, '0');
+
+                    // تطبيق فيزياء التمطط بناء على الاتجاه
+                    // إذا ننزل لأسفل، التمطط رأسي، والعكس
+                    drop.style.transform = `translate(-50%, -50%) scale(${1 / stretch}, ${stretch})`;
+                });
+
+                // 3. تفعيل الكلاسات
+                container.classList.add('active');
+                cursor.classList.add('is-moving');
+
+                // 4. عند التوقف
+                clearTimeout(isScrolling);
+                isScrolling = setTimeout(() => {
+                    container.classList.remove('active');
+                    cursor.classList.remove('is-moving');
+
+                    // إعادة الشكل الكروي ببطء (تأثير الارتداد)
+                    drop.style.transform = `translate(-50%, -50%) scale(1, 1)`;
+                }, 150);
+
+                lastScrollTop = scrollTop;
+            });
+        });
+    </script>
+    <a href="https://wa.me/+201154195593" class="whatsapp-btn" target="_blank" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M18.403 5.633A8.919 8.919 0 0 0 12.053 3c-4.948 0-8.976 4.027-8.978 8.977 0 1.582.413 3.126 1.198 4.488L3 21.116l4.759-1.249a8.981 8.981 0 0 0 4.29 1.093h.004c4.947 0 8.975-4.027 8.977-8.977a8.926 8.926 0 0 0-2.627-6.35m-6.35 13.812h-.003a7.446 7.446 0 0 1-3.798-1.041l-.272-.162-2.824.741.753-2.753-.177-.282a7.448 7.448 0 0 1-1.141-3.971c.002-4.114 3.349-7.461 7.465-7.461a7.413 7.413 0 0 1 5.275 2.188 7.42 7.42 0 0 1 2.183 5.279c-.002 4.114-3.349 7.462-7.461 7.462m4.093-5.589c-.225-.113-1.327-.655-1.533-.73-.205-.075-.354-.112-.504.112-.15.224-.579.73-.71.88-.131.15-.262.169-.486.056-.224-.113-.945-.349-1.801-1.113-.667-.595-1.117-1.329-1.248-1.554-.131-.225-.014-.346.099-.458.101-.1.224-.262.336-.393.112-.131.149-.224.224-.374.075-.15.038-.281-.019-.393-.056-.113-.504-1.214-.69-1.663-.181-.435-.366-.377-.504-.383-.131-.006-.281-.006-.431-.006-.15 0-.393.056-.6.281-.206.225-.787.769-.787 1.876 0 1.106.805 2.175.918 2.325.113.15 1.586 2.418 3.845 3.393 1.873.809 1.873.539 2.21.502.337-.037 1.068-.437 1.218-.86.15-.423.15-.786.105-.86-.045-.075-.169-.113-.393-.225"
+                fill="#ffffff" />
+        </svg>
+    </a>
+    <style>
+        /* ============================================================
+   زر واتساب العائم (WhatsApp Floating Button)
+   ============================================================ */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            /* نفس ارتفاع زر الثيم */
+            right: 30px;
+            /* يمين الشاشة */
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            /* لون واتساب الرسمي */
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            /* إزالة الخط من الرابط */
+        }
+
+        /* تنسيق الـ SVG داخل الزر */
+        .whatsapp-btn svg {
+            width: 32px;
+            height: 32px;
+            fill: #ffffff;
+            /* الأيقونة بيضاء */
+        }
+
+        /* تأثير عند المرور بالماوس (Hover) */
+        .whatsapp-btn:hover {
+            transform: scale(1.1) translateY(-5px);
+            /* تكبير ورفع قليلاً */
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        /* إضافة نبض بسيط لجذب الانتباه (اختياري) */
+        .whatsapp-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #25D366;
+            opacity: 0.5;
+            z-index: -1;
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            70% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 0;
+            }
+        }
+    </style>
+    <script src="custom.js"></script>
+</body>
+
+</html>
